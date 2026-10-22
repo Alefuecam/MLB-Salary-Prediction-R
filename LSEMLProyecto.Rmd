@@ -1,0 +1,195 @@
+---
+title: "LSEMLProyect"
+author: "Alejandro Fuentes"
+date: "2023-07-03"
+output:
+  html_document: default
+  pdf_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+In this markdown file I will analyze the data from the data set 'Hitters' in the ISLR package. This data frame has information about baseball players and consists of twenty variables. I will get rid of non numeric variables. Within the remaining variables I chose Salary as the response variable. Then we make a split in the data, the training data will be 33% of the total infromation. I will first do  regression using the lm function on the training data, afterwards I will compare it to the test data. This hsould give us some good inmformation and benchamrks,  like: mse, rmse, what variables seem statiscally significant. We can also see a q-q plot to know if a linear model fits corrreclty. 
+
+Afterwards we will do PCA on the training data (to aboid data leakage), this will give us our loading values for 16 components. Then we will multiply with the traing data set and get scores.
+After a visual analysis we will determine a convinient number of components (bases on a graph that shows the proportion of variance explanied for every component)
+WE will perform further analysis bases on the RMSE of each component, where we will chose another number of PC.
+After this we will have 2 or 3 models plus the original one. We will multiply the loadings with the training set to get scores for models with diffrenet PC. This enabels us to perform the lm functin on the data and get importamt data.
+At the end we will have 3 or 4 models, we will compare them bases on their AIC, BIC, RMSE, MSE, R2 and just how good every model does when facing the test data.
+With this information we should be able to teel which model is more convinient. 
+
+```{r }
+set.seed(2)
+library(ISLR)
+#we get rid of na values
+Hitters = na.omit(Hitters)
+summary(Hitters)
+#we get rid of nun numerical variables
+dataOriginal <- Hitters[,-c(14,15,20)]
+names(dataOriginal)
+#exctract response variable "Salary" to be able to do PCA on mydata
+mydata<- Hitters[,-c(14,15,19,20)]
+names(mydata)
+#define response variable
+y<-Hitters$Salary
+#we plot to see how the variables behave
+plot(Hitters[,c(1,2,3,4,19)])
+plot(Hitters[,c(5,6,7,8,19)])
+plot(Hitters[,c(9,10,11,12,19)])
+plot(Hitters[,c(13,16,17,18,19)])
+```
+We split data
+```{r}
+library(glmnet)
+train_sizeB<-nrow(dataOriginal)/3
+trainB <-  sample(1:nrow(dataOriginal), train_sizeB) #sample first row to final  
+length(trainB)
+testB <-  -trainB #all other rows (rows not in trian)
+data_trainB <-  dataOriginal[trainB, ]
+data_testB <-  dataOriginal[testB, ]
+lm_trainB <-  lm(Salary ~ . , data = data_trainB)
+lm_predB <-  predict(lm_trainB, data_testB)
+summary(lm_trainB)
+mean((data_testB[, "Salary"] - lm_predB)^2)#mse
+plot(lm_trainB,which=c(1,2))
+yTrain<-data_trainB[,"Salary"]
+```
+We now do PCA
+```{r}
+myDataAfterPCA<- prcomp(data_trainB, scale=TRUE, center=T)#sacle is aTrue so it is standarized
+summary(myDataAfterPCA)
+myDataAfterPCA
+```
+Visual analysis
+```{r}
+#there is the visual analisis and the RMSE
+#VISUAL
+#(Skip on 1st read) Manually creating the scree plot and cumulative proportion of variance explained plots
+myDataAfterPCA$sdev   #sdev is the standard deviations of the principal components
+pr.var <- myDataAfterPCA$sdev^2
+pr.var
+pve <- pr.var/sum(pr.var)
+pve
+par(mfrow=c(1,2))
+plot(pve, xlab="Principal Component", ylab="Proportion of Variance Explained", ylim=c(0,1),type='b')
+plot(cumsum(pve), xlab="Principal Component", ylab="Cumulative Proportion of Variance Explained", ylim=c(0,1),type='b')
+```
+here we determine optimal number of pca using RMSE, we use the pcr function because it allows us to use
+cross validation (10 fold) easily
+```{r}
+set.seed(2)
+library(pls)
+aux <- pcr(Salary~AtBat+Hits+HmRun+Runs+RBI+Walks+Years+CAtBat+CHits+CHmRun+CRuns+CRBI+CWalks+PutOuts
+           +Assists+Errors,data=data_trainB, scale = T, validation = "CV" )
+summary(aux)
+```
+RMSE, MSE  to chose more number of PCA
+```{r}
+validationplot(aux)
+validationplot(aux,val.type = "MSEP")
+#validationplot(aux,val.type = "R2")
+
+```
+Here we do the rotation, we multiply loadings with original observations, but with 3 pca, 4 pca and 13 pca
+```{r}
+set.seed(2)
+#first rotation this gives loadings
+a <- myDataAfterPCA$rotation
+a2<-myDataAfterPCA$x
+#we multiply original data with loadings to get scores
+x1<-data.matrix(dataOriginal)
+x2<-data.matrix(myDataAfterPCA$rotation)
+#a2 are the scores
+a2<-x1%*%x2
+#a2<-myDataAfterPCA$x #this is the one to slice
+#summary(a2)
+#we slice the scores depending on the amount of components we want
+data3PCA<-as.data.frame(a2[,1:3])
+data4PCA<-as.data.frame(a2[,1:4])
+data13PCA<-as.data.frame(a2[,1:13])
+
+#binds response variable to data
+s4<-cbind(y,data4PCA)
+s3<-cbind(y,data3PCA)
+s13<-cbind(y,data13PCA)
+#s13
+#we should split again 
+#for model with 3 pc
+train3_size<-nrow(s3)/3
+train3 <-  sample(1:nrow(s3), train3_size) #sample first row to final  
+test3 <-  -train3 #all other rows (rows not in trian)
+data_train3 <-  s3[train3, ]
+data_test3 <-  s3[test3, ]
+lm3PC <-  lm(y ~ . , data = data_train3)
+lmpredict3 <-  predict(lm3PC, data_test3)
+summary(lm3PC)
+mean((data_testB[, "Salary"] - lmpredict3)^2)
+plot(lm3PC,which=c(1,2))
+
+#for model with 4 PC
+train4_size<-nrow(s4)/3
+train4 <-  sample(1:nrow(s4), train4_size) #sample first row to final  
+test4 <-  -train4 #all other rows (rows not in trian)
+data_train4 <-  s4[train4, ]
+data_test4 <-  s4[test4, ]
+lm4PC <-  lm(y ~ . , data = data_train4)
+lmpredict4 <-  predict(lm4PC, data_test4)
+summary(lm4PC)
+mean((data_testB[, "Salary"] - lmpredict4)^2)
+plot(lm4PC,which=c(1,2))
+
+#for model with 13 PC
+train13_size<-nrow(s13)/3
+train13 <-  sample(1:nrow(s13), train13_size) #sample first row to final  
+test13 <-  -train13 #all other rows (rows not in trian)
+data_train13 <-  s13[train13, ]
+data_test13 <-  s13[test13, ]
+lm13PC <-  lm(y ~ . , data = data_train13)
+lmpredict13 <-  predict(lm13PC, data_test13)
+summary(lm13PC)
+mean((data_testB[, "Salary"] - lmpredict13)^2)
+plot(lm13PC,which=c(1,2))
+
+
+
+```
+WE now have 4 models, lets caculate criteria
+```{r}
+#Firt RMSE
+print("RMSE")
+sqrt(mean(lm_trainB$residuals^2))
+sqrt(mean(lm3PC$residuals^2))
+sqrt(mean(lm4PC$residuals^2))
+sqrt(mean(lm13PC$residuals^2))
+print("MSE")
+#WE already did MSE
+mean((data_testB[, "Salary"] - lm_predB)^2)
+mean((data_testB[, "Salary"] - lmpredict3)^2)
+mean((data_testB[, "Salary"] - lmpredict4)^2)
+mean((data_testB[, "Salary"] - lmpredict13)^2)
+#now AIC
+print("AIC")
+library(stats)
+extractAIC(lm_trainB)
+extractAIC(lm3PC)
+extractAIC(lm4PC)
+extractAIC(lm13PC)
+#now BIC
+print("BIC")
+library(flexmix)
+BIC(lm_trainB)
+BIC(lm3PC)
+BIC(lm4PC)
+BIC(lm13PC)
+#we also have residual stamdard error and multiple r-squared
+```
+
+

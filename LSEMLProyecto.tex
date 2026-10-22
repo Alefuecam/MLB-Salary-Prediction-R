@@ -1,0 +1,1430 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={LSEMLProyect},
+  pdfauthor={Alejandro Fuentes},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{LSEMLProyect}
+\author{Alejandro Fuentes}
+\date{2023-07-03}
+
+\begin{document}
+\maketitle
+
+\hypertarget{r-markdown}{%
+\subsection{R Markdown}\label{r-markdown}}
+
+This is an R Markdown document. Markdown is a simple formatting syntax
+for authoring HTML, PDF, and MS Word documents. For more details on
+using R Markdown see \url{http://rmarkdown.rstudio.com}.
+
+When you click the \textbf{Knit} button a document will be generated
+that includes both content as well as the output of any embedded R code
+chunks within the document. You can embed an R code chunk like this:
+
+In this markdown file I will analyze the data from the data set
+`Hitters' in the ISLR package. This data frame has information about
+baseball players and consists of twenty variables. I will get rid of non
+numeric variables. Within the remaining variables I chose Salary as the
+response variable. Then we make a split in the data, the training data
+will be 25\% of the total infromation. I will first do regression using
+the lm function on the training data, afterwards I will compare it to
+the test data. This hsould give us some good inmformation and
+benchamrks, like: mse, rmse, what variables seem statiscally
+significant. We can also see a q-q plot to know if a linear model fits
+corrreclty.
+
+Afterwards we will do PCA on the training data (to aboid data leakage),
+this will give us our loading values for 16 components. Then we will
+multiply with the traing data set and get scores. After a visual
+analysis we will determine a convinient number of components (bases on a
+graph that shows the proportion of variance explanied for every
+component) WE will perform further analysis bases on the RMSE of each
+component, where we will chose another number of PC. After this we will
+have 2 or 3 models plus the original one. We will multiply the loadings
+with the training set to get scores for models with diffrenet PC. This
+enabels us to perform the lm functin on the data and get importamt data.
+At the end we will have 3 or 4 models, we will compare them bases on
+their AIC, BIC, RMSE, MSE, R2 and just how good every model does when
+facing the test data. With this information we should be able to teel
+which model is more convinient.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{2}\NormalTok{)}
+\FunctionTok{library}\NormalTok{(ISLR)}
+\CommentTok{\#we get rid of na values}
+\NormalTok{Hitters }\OtherTok{=} \FunctionTok{na.omit}\NormalTok{(Hitters)}
+\FunctionTok{summary}\NormalTok{(Hitters)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##      AtBat            Hits           HmRun            Runs       
+##  Min.   : 19.0   Min.   :  1.0   Min.   : 0.00   Min.   :  0.00  
+##  1st Qu.:282.5   1st Qu.: 71.5   1st Qu.: 5.00   1st Qu.: 33.50  
+##  Median :413.0   Median :103.0   Median : 9.00   Median : 52.00  
+##  Mean   :403.6   Mean   :107.8   Mean   :11.62   Mean   : 54.75  
+##  3rd Qu.:526.0   3rd Qu.:141.5   3rd Qu.:18.00   3rd Qu.: 73.00  
+##  Max.   :687.0   Max.   :238.0   Max.   :40.00   Max.   :130.00  
+##       RBI             Walks            Years            CAtBat       
+##  Min.   :  0.00   Min.   :  0.00   Min.   : 1.000   Min.   :   19.0  
+##  1st Qu.: 30.00   1st Qu.: 23.00   1st Qu.: 4.000   1st Qu.:  842.5  
+##  Median : 47.00   Median : 37.00   Median : 6.000   Median : 1931.0  
+##  Mean   : 51.49   Mean   : 41.11   Mean   : 7.312   Mean   : 2657.5  
+##  3rd Qu.: 71.00   3rd Qu.: 57.00   3rd Qu.:10.000   3rd Qu.: 3890.5  
+##  Max.   :121.00   Max.   :105.00   Max.   :24.000   Max.   :14053.0  
+##      CHits            CHmRun           CRuns             CRBI       
+##  Min.   :   4.0   Min.   :  0.00   Min.   :   2.0   Min.   :   3.0  
+##  1st Qu.: 212.0   1st Qu.: 15.00   1st Qu.: 105.5   1st Qu.:  95.0  
+##  Median : 516.0   Median : 40.00   Median : 250.0   Median : 230.0  
+##  Mean   : 722.2   Mean   : 69.24   Mean   : 361.2   Mean   : 330.4  
+##  3rd Qu.:1054.0   3rd Qu.: 92.50   3rd Qu.: 497.5   3rd Qu.: 424.5  
+##  Max.   :4256.0   Max.   :548.00   Max.   :2165.0   Max.   :1659.0  
+##      CWalks       League  Division    PutOuts          Assists     
+##  Min.   :   1.0   A:139   E:129    Min.   :   0.0   Min.   :  0.0  
+##  1st Qu.:  71.0   N:124   W:134    1st Qu.: 113.5   1st Qu.:  8.0  
+##  Median : 174.0                    Median : 224.0   Median : 45.0  
+##  Mean   : 260.3                    Mean   : 290.7   Mean   :118.8  
+##  3rd Qu.: 328.5                    3rd Qu.: 322.5   3rd Qu.:192.0  
+##  Max.   :1566.0                    Max.   :1377.0   Max.   :492.0  
+##      Errors           Salary       NewLeague
+##  Min.   : 0.000   Min.   :  67.5   A:141    
+##  1st Qu.: 3.000   1st Qu.: 190.0   N:122    
+##  Median : 7.000   Median : 425.0            
+##  Mean   : 8.593   Mean   : 535.9            
+##  3rd Qu.:13.000   3rd Qu.: 750.0            
+##  Max.   :32.000   Max.   :2460.0
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#we get rid of nun numerical variables}
+\NormalTok{dataOriginal }\OtherTok{\textless{}{-}}\NormalTok{ Hitters[,}\SpecialCharTok{{-}}\FunctionTok{c}\NormalTok{(}\DecValTok{14}\NormalTok{,}\DecValTok{15}\NormalTok{,}\DecValTok{20}\NormalTok{)]}
+\FunctionTok{names}\NormalTok{(dataOriginal)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##  [1] "AtBat"   "Hits"    "HmRun"   "Runs"    "RBI"     "Walks"   "Years"  
+##  [8] "CAtBat"  "CHits"   "CHmRun"  "CRuns"   "CRBI"    "CWalks"  "PutOuts"
+## [15] "Assists" "Errors"  "Salary"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#exctract response variable "Salary" to be able to do PCA on mydata}
+\NormalTok{mydata}\OtherTok{\textless{}{-}}\NormalTok{ Hitters[,}\SpecialCharTok{{-}}\FunctionTok{c}\NormalTok{(}\DecValTok{14}\NormalTok{,}\DecValTok{15}\NormalTok{,}\DecValTok{19}\NormalTok{,}\DecValTok{20}\NormalTok{)]}
+\FunctionTok{names}\NormalTok{(mydata)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##  [1] "AtBat"   "Hits"    "HmRun"   "Runs"    "RBI"     "Walks"   "Years"  
+##  [8] "CAtBat"  "CHits"   "CHmRun"  "CRuns"   "CRBI"    "CWalks"  "PutOuts"
+## [15] "Assists" "Errors"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#define response variable}
+\NormalTok{y}\OtherTok{\textless{}{-}}\NormalTok{Hitters}\SpecialCharTok{$}\NormalTok{Salary}
+\CommentTok{\#we plot to see how the variables behave}
+\FunctionTok{plot}\NormalTok{(Hitters[,}\FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{,}\DecValTok{2}\NormalTok{,}\DecValTok{3}\NormalTok{,}\DecValTok{4}\NormalTok{,}\DecValTok{19}\NormalTok{)])}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{LSEMLProyecto_files/figure-latex/unnamed-chunk-1-1.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot}\NormalTok{(Hitters[,}\FunctionTok{c}\NormalTok{(}\DecValTok{5}\NormalTok{,}\DecValTok{6}\NormalTok{,}\DecValTok{7}\NormalTok{,}\DecValTok{8}\NormalTok{,}\DecValTok{19}\NormalTok{)])}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{LSEMLProyecto_files/figure-latex/unnamed-chunk-1-2.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot}\NormalTok{(Hitters[,}\FunctionTok{c}\NormalTok{(}\DecValTok{9}\NormalTok{,}\DecValTok{10}\NormalTok{,}\DecValTok{11}\NormalTok{,}\DecValTok{12}\NormalTok{,}\DecValTok{19}\NormalTok{)])}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{LSEMLProyecto_files/figure-latex/unnamed-chunk-1-3.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot}\NormalTok{(Hitters[,}\FunctionTok{c}\NormalTok{(}\DecValTok{13}\NormalTok{,}\DecValTok{16}\NormalTok{,}\DecValTok{17}\NormalTok{,}\DecValTok{18}\NormalTok{,}\DecValTok{19}\NormalTok{)])}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{LSEMLProyecto_files/figure-latex/unnamed-chunk-1-4.pdf}
+We split data
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(glmnet)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Loading required package: Matrix
+\end{verbatim}
+
+\begin{verbatim}
+## Loaded glmnet 4.1-7
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{train\_sizeB}\OtherTok{\textless{}{-}}\FunctionTok{nrow}\NormalTok{(dataOriginal)}\SpecialCharTok{/}\DecValTok{3}
+\NormalTok{trainB }\OtherTok{\textless{}{-}}  \FunctionTok{sample}\NormalTok{(}\DecValTok{1}\SpecialCharTok{:}\FunctionTok{nrow}\NormalTok{(dataOriginal), train\_sizeB) }\CommentTok{\#sample first row to final  }
+\FunctionTok{length}\NormalTok{(trainB)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 87
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{testB }\OtherTok{\textless{}{-}}  \SpecialCharTok{{-}}\NormalTok{trainB }\CommentTok{\#all other rows (rows not in trian)}
+\NormalTok{data\_trainB }\OtherTok{\textless{}{-}}\NormalTok{  dataOriginal[trainB, ]}
+\NormalTok{data\_testB }\OtherTok{\textless{}{-}}\NormalTok{  dataOriginal[testB, ]}
+\NormalTok{lm\_trainB }\OtherTok{\textless{}{-}}  \FunctionTok{lm}\NormalTok{(Salary }\SpecialCharTok{\textasciitilde{}}\NormalTok{ . , }\AttributeTok{data =}\NormalTok{ data\_trainB)}
+\NormalTok{lm\_predB }\OtherTok{\textless{}{-}}  \FunctionTok{predict}\NormalTok{(lm\_trainB, data\_testB)}
+\FunctionTok{summary}\NormalTok{(lm\_trainB)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## lm(formula = Salary ~ ., data = data_trainB)
+## 
+## Residuals:
+##     Min      1Q  Median      3Q     Max 
+## -536.14 -174.24  -50.15  128.53 1773.15 
+## 
+## Coefficients:
+##              Estimate Std. Error t value Pr(>|t|)   
+## (Intercept) 231.66808  149.58232   1.549  0.12595   
+## AtBat        -3.58012    1.22452  -2.924  0.00466 **
+## Hits         11.90508    5.11553   2.327  0.02285 * 
+## HmRun        -0.77141   12.89269  -0.060  0.95246   
+## Runs         -0.03224    6.22444  -0.005  0.99588   
+## RBI          -0.61782    5.23286  -0.118  0.90635   
+## Walks         3.78686    3.94156   0.961  0.33998   
+## Years        -3.25724   27.32173  -0.119  0.90544   
+## CAtBat       -0.19683    0.29204  -0.674  0.50253   
+## CHits         0.35971    1.46405   0.246  0.80664   
+## CHmRun        6.14431    3.72562   1.649  0.10359   
+## CRuns         0.84384    1.63099   0.517  0.60652   
+## CRBI         -1.09112    1.52592  -0.715  0.47695   
+## CWalks        0.44288    0.70532   0.628  0.53210   
+## PutOuts       0.43718    0.17966   2.433  0.01751 * 
+## Assists       0.81571    0.39407   2.070  0.04215 * 
+## Errors       -5.24724    9.19534  -0.571  0.57007   
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 338 on 70 degrees of freedom
+## Multiple R-squared:  0.6499, Adjusted R-squared:  0.5698 
+## F-statistic:  8.12 on 16 and 70 DF,  p-value: 1.644e-10
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{mean}\NormalTok{((data\_testB[, }\StringTok{"Salary"}\NormalTok{] }\SpecialCharTok{{-}}\NormalTok{ lm\_predB)}\SpecialCharTok{\^{}}\DecValTok{2}\NormalTok{)}\CommentTok{\#mse}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 155539.8
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot}\NormalTok{(lm\_trainB,}\AttributeTok{which=}\FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{,}\DecValTok{2}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{LSEMLProyecto_files/figure-latex/unnamed-chunk-2-1.pdf}
+\includegraphics{LSEMLProyecto_files/figure-latex/unnamed-chunk-2-2.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{yTrain}\OtherTok{\textless{}{-}}\NormalTok{data\_trainB[,}\StringTok{"Salary"}\NormalTok{]}
+\end{Highlighting}
+\end{Shaded}
+
+We now do PCA
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{myDataAfterPCA}\OtherTok{\textless{}{-}} \FunctionTok{prcomp}\NormalTok{(data\_trainB, }\AttributeTok{scale=}\ConstantTok{TRUE}\NormalTok{, }\AttributeTok{center=}\NormalTok{T)}\CommentTok{\#sacle is aTrue so it is standarized}
+\FunctionTok{summary}\NormalTok{(myDataAfterPCA)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Importance of components:
+##                           PC1    PC2     PC3     PC4    PC5     PC6     PC7
+## Standard deviation     2.8179 2.0229 1.28985 0.99265 0.8069 0.69387 0.60805
+## Proportion of Variance 0.4671 0.2407 0.09787 0.05796 0.0383 0.02832 0.02175
+## Cumulative Proportion  0.4671 0.7078 0.80569 0.86365 0.9020 0.93027 0.95202
+##                            PC8     PC9    PC10    PC11    PC12    PC13    PC14
+## Standard deviation     0.55558 0.42348 0.34299 0.30764 0.21551 0.17657 0.15155
+## Proportion of Variance 0.01816 0.01055 0.00692 0.00557 0.00273 0.00183 0.00135
+## Cumulative Proportion  0.97017 0.98072 0.98764 0.99321 0.99594 0.99778 0.99913
+##                           PC15    PC16    PC17
+## Standard deviation     0.10670 0.05229 0.02674
+## Proportion of Variance 0.00067 0.00016 0.00004
+## Cumulative Proportion  0.99980 0.99996 1.00000
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{myDataAfterPCA}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Standard deviations (1, .., p=17):
+##  [1] 2.81793704 2.02291424 1.28984706 0.99265163 0.80690443 0.69386778
+##  [7] 0.60805368 0.55558113 0.42347555 0.34299057 0.30764219 0.21550938
+## [13] 0.17656879 0.15154570 0.10670149 0.05229124 0.02673770
+## 
+## Rotation (n x k) = (17 x 17):
+##                 PC1         PC2          PC3          PC4         PC5
+## AtBat    0.21749240  0.35586541  0.083228907 -0.061745895  0.26785119
+## Hits     0.21511860  0.35537162  0.035222319 -0.074252464  0.21331770
+## HmRun    0.20132406  0.28871754 -0.240008440 -0.157598608 -0.28997523
+## Runs     0.19655876  0.37418553 -0.065262244 -0.106886743  0.20014311
+## RBI      0.23941851  0.30684943 -0.117283914 -0.132563411 -0.12729881
+## Walks    0.21952929  0.26322553  0.001883186  0.157268922  0.16097980
+## Years    0.26632710 -0.28303637  0.028640432 -0.035676553  0.14619052
+## CAtBat   0.30498051 -0.23058534  0.098646518 -0.042996018  0.15204619
+## CHits    0.30489064 -0.22564834  0.098996558 -0.036617735  0.15475471
+## CHmRun   0.31124337 -0.09002497 -0.075541709 -0.069568766 -0.37105478
+## CRuns    0.31417812 -0.20423561  0.068026450 -0.041736121  0.10340901
+## CRBI     0.32260543 -0.18060474  0.021233854 -0.067866023 -0.08724527
+## CWalks   0.30095587 -0.22225039  0.067371413  0.027971068  0.09617065
+## PutOuts  0.10646817  0.08802358  0.014068776  0.908189532  0.12230065
+## Assists -0.01373948  0.09226176  0.692411270 -0.077841743 -0.06651497
+## Errors  -0.03094674  0.16024617  0.633110928 -0.005616181 -0.21635431
+## Salary   0.24925385  0.04783709 -0.008582450  0.254507400 -0.64546394
+##                  PC6          PC7         PC8          PC9        PC10
+## AtBat   -0.005552534 -0.187587717 -0.06497054 -0.193436513 -0.08562904
+## Hits     0.004508719 -0.383411901 -0.15624014 -0.133074303  0.11183821
+## HmRun    0.327852264  0.276721336  0.33807025  0.452402502 -0.18552352
+## Runs    -0.103369517 -0.047796301 -0.19943830  0.213414825 -0.52732318
+## RBI      0.282234525 -0.083077216  0.19358443 -0.048758155  0.62409447
+## Walks   -0.509014948  0.643533099  0.07140465 -0.165315883  0.16017078
+## Years    0.125084797 -0.076483179  0.19891251  0.049964656 -0.29456744
+## CAtBat   0.052416479 -0.036256796 -0.02333561  0.127015681  0.07646013
+## CHits    0.044190351 -0.065714971 -0.08524450  0.156553470  0.18161799
+## CHmRun   0.085903439  0.089472130  0.07483945 -0.612597197 -0.32391104
+## CRuns    0.002337461 -0.002119563 -0.13633983  0.195102739  0.04433423
+## CRBI     0.077217024 -0.009236339  0.02567293 -0.324016168  0.01605826
+## CWalks  -0.099982117  0.253136068 -0.05028342  0.211968675  0.09721058
+## PutOuts  0.304818292 -0.057259205  0.15740578 -0.013920464 -0.06865175
+## Assists -0.227990874 -0.170167133  0.61763508  0.058612035 -0.06370667
+## Errors   0.401838458  0.315360754 -0.48572254  0.004900889 -0.01409899
+## Salary  -0.439278406 -0.320260531 -0.24040948  0.234315444  0.03686904
+##                PC11        PC12        PC13         PC14         PC15
+## AtBat   -0.09871289  0.53742284  0.21696134 -0.503315060  0.232131750
+## Hits    -0.05574892  0.12544692  0.02318864  0.646106129 -0.354182961
+## HmRun    0.05032624  0.22083642  0.29294192  0.173203558 -0.017978168
+## Runs     0.19303645 -0.45019566 -0.32247183 -0.058054771  0.187711171
+## RBI     -0.09973928 -0.28535798 -0.34563859 -0.262574206  0.026466109
+## Walks   -0.17177301 -0.15721338  0.18613471  0.040426733 -0.098333650
+## Years   -0.78649448 -0.12543742 -0.08712297 -0.040385457 -0.154083522
+## CAtBat   0.05541927 -0.10404032  0.27160899  0.003146533  0.241137772
+## CHits    0.16651913 -0.13601709  0.32119952  0.056391935  0.001808084
+## CHmRun   0.21046166  0.05132502 -0.09600465 -0.061885074 -0.276355706
+## CRuns    0.31832707 -0.05557777  0.04785334 -0.341164907 -0.545553050
+## CRBI     0.09590540 -0.14683574  0.09201384  0.261071014  0.545064764
+## CWalks   0.07638449  0.51014871 -0.62934204  0.167101503  0.132264240
+## PutOuts  0.11325975 -0.03401874 -0.03043620  0.009443325  0.003669038
+## Assists  0.15949354 -0.03862205 -0.06139634  0.017660386 -0.017142440
+## Errors  -0.16186748 -0.04346731  0.01067738  0.016064068 -0.011172875
+## Salary  -0.18275377  0.02676139  0.05558056 -0.059052166  0.061854695
+##                  PC16         PC17
+## AtBat   -0.0662014877 -0.046349024
+## Hits     0.0292309809  0.101922677
+## HmRun   -0.0622166764  0.028869811
+## Runs     0.0350224781 -0.074080668
+## RBI      0.0619476512 -0.027531247
+## Walks   -0.0068969500  0.018286813
+## Years   -0.0842555169 -0.028227498
+## CAtBat   0.6985994197  0.398331675
+## CHits   -0.0343571200 -0.772165946
+## CHmRun   0.2867696729 -0.164412357
+## CRuns   -0.3568384584  0.368539857
+## CRBI    -0.5269880466  0.237682216
+## CWalks   0.0445072737 -0.070153945
+## PutOuts -0.0066443692  0.004283840
+## Assists -0.0118787601 -0.005668240
+## Errors  -0.0024210963  0.004930170
+## Salary   0.0009208399  0.001528541
+\end{verbatim}
+
+Visual analysis
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#there is the visual analisis and the RMSE}
+\CommentTok{\#VISUAL}
+\CommentTok{\#(Skip on 1st read) Manually creating the scree plot and cumulative proportion of variance explained plots}
+\NormalTok{myDataAfterPCA}\SpecialCharTok{$}\NormalTok{sdev   }\CommentTok{\#sdev is the standard deviations of the principal components}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##  [1] 2.81793704 2.02291424 1.28984706 0.99265163 0.80690443 0.69386778
+##  [7] 0.60805368 0.55558113 0.42347555 0.34299057 0.30764219 0.21550938
+## [13] 0.17656879 0.15154570 0.10670149 0.05229124 0.02673770
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{pr.var }\OtherTok{\textless{}{-}}\NormalTok{ myDataAfterPCA}\SpecialCharTok{$}\NormalTok{sdev}\SpecialCharTok{\^{}}\DecValTok{2}
+\NormalTok{pr.var}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##  [1] 7.9407691375 4.0921820406 1.6637054334 0.9853572663 0.6510947543
+##  [6] 0.4814524892 0.3697292734 0.3086703953 0.1793315455 0.1176425298
+## [11] 0.0946437169 0.0464442938 0.0311765368 0.0229661000 0.0113852081
+## [16] 0.0027343743 0.0007149047
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{pve }\OtherTok{\textless{}{-}}\NormalTok{ pr.var}\SpecialCharTok{/}\FunctionTok{sum}\NormalTok{(pr.var)}
+\NormalTok{pve}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##  [1] 4.671041e-01 2.407166e-01 9.786503e-02 5.796219e-02 3.829969e-02
+##  [6] 2.832073e-02 2.174878e-02 1.815708e-02 1.054891e-02 6.920149e-03
+## [11] 5.567277e-03 2.732017e-03 1.833914e-03 1.350947e-03 6.697181e-04
+## [16] 1.608455e-04 4.205322e-05
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow=}\FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{,}\DecValTok{2}\NormalTok{))}
+\FunctionTok{plot}\NormalTok{(pve, }\AttributeTok{xlab=}\StringTok{"Principal Component"}\NormalTok{, }\AttributeTok{ylab=}\StringTok{"Proportion of Variance Explained"}\NormalTok{, }\AttributeTok{ylim=}\FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{,}\DecValTok{1}\NormalTok{),}\AttributeTok{type=}\StringTok{\textquotesingle{}b\textquotesingle{}}\NormalTok{)}
+\FunctionTok{plot}\NormalTok{(}\FunctionTok{cumsum}\NormalTok{(pve), }\AttributeTok{xlab=}\StringTok{"Principal Component"}\NormalTok{, }\AttributeTok{ylab=}\StringTok{"Cumulative Proportion of Variance Explained"}\NormalTok{, }\AttributeTok{ylim=}\FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{,}\DecValTok{1}\NormalTok{),}\AttributeTok{type=}\StringTok{\textquotesingle{}b\textquotesingle{}}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{LSEMLProyecto_files/figure-latex/unnamed-chunk-4-1.pdf}
+here we determine optimal number of pca using RMSE, we use the pcr
+function because it allows us to use cross validation (10 fold) easily
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{2}\NormalTok{)}
+\FunctionTok{library}\NormalTok{(pls)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Attaching package: 'pls'
+\end{verbatim}
+
+\begin{verbatim}
+## The following object is masked from 'package:stats':
+## 
+##     loadings
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{aux }\OtherTok{\textless{}{-}} \FunctionTok{pcr}\NormalTok{(Salary}\SpecialCharTok{\textasciitilde{}}\NormalTok{AtBat}\SpecialCharTok{+}\NormalTok{Hits}\SpecialCharTok{+}\NormalTok{HmRun}\SpecialCharTok{+}\NormalTok{Runs}\SpecialCharTok{+}\NormalTok{RBI}\SpecialCharTok{+}\NormalTok{Walks}\SpecialCharTok{+}\NormalTok{Years}\SpecialCharTok{+}\NormalTok{CAtBat}\SpecialCharTok{+}\NormalTok{CHits}\SpecialCharTok{+}\NormalTok{CHmRun}\SpecialCharTok{+}\NormalTok{CRuns}\SpecialCharTok{+}\NormalTok{CRBI}\SpecialCharTok{+}\NormalTok{CWalks}\SpecialCharTok{+}\NormalTok{PutOuts}
+           \SpecialCharTok{+}\NormalTok{Assists}\SpecialCharTok{+}\NormalTok{Errors,}\AttributeTok{data=}\NormalTok{data\_trainB, }\AttributeTok{scale =}\NormalTok{ T, }\AttributeTok{validation =} \StringTok{"CV"}\NormalTok{ )}
+\FunctionTok{summary}\NormalTok{(aux)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Data:    X dimension: 87 16 
+##  Y dimension: 87 1
+## Fit method: svdpc
+## Number of components considered: 16
+## 
+## VALIDATION: RMSEP
+## Cross-validated using 10 random segments.
+##        (Intercept)  1 comps  2 comps  3 comps  4 comps  5 comps  6 comps
+## CV           518.4    411.5    420.4    422.3    434.3    426.7    422.5
+## adjCV        518.4    410.2    418.5    420.3    431.6    423.8    419.3
+##        7 comps  8 comps  9 comps  10 comps  11 comps  12 comps  13 comps
+## CV       424.0    407.8    409.5     416.1     417.3     410.7     405.0
+## adjCV    421.1    405.0    407.2     411.7     413.0     406.1     400.4
+##        14 comps  15 comps  16 comps
+## CV        425.0     428.0     472.8
+## adjCV     417.9     420.7     462.6
+## 
+## TRAINING: % variance explained
+##         1 comps  2 comps  3 comps  4 comps  5 comps  6 comps  7 comps  8 comps
+## X         46.76    72.28    82.68    88.65    92.06    94.57    96.58    97.84
+## Salary    42.46    43.37    43.38    44.73    46.77    48.48    49.33    53.22
+##         9 comps  10 comps  11 comps  12 comps  13 comps  14 comps  15 comps
+## X         98.58     99.25     99.54     99.75     99.90     99.98    100.00
+## Salary    53.71     57.30     57.56     59.55     61.45     64.94     64.95
+##         16 comps
+## X         100.00
+## Salary     64.99
+\end{verbatim}
+
+RMSE, MSE to chose more number of PCA
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{validationplot}\NormalTok{(aux)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{LSEMLProyecto_files/figure-latex/unnamed-chunk-6-1.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{validationplot}\NormalTok{(aux,}\AttributeTok{val.type =} \StringTok{"MSEP"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{LSEMLProyecto_files/figure-latex/unnamed-chunk-6-2.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#validationplot(aux,val.type = "R2")}
+\CommentTok{\#we can see that t pca is optimal after that rmse increaes but 5 also looks inetsesting}
+\CommentTok{\#because its the smallest overall}
+\end{Highlighting}
+\end{Shaded}
+
+Here we do the rotation, we multiply loadings with original
+observations, but with 3 pca, 4 pca and 13 pca
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{2}\NormalTok{)}
+\CommentTok{\#first rotation this gives loadings}
+\NormalTok{a }\OtherTok{\textless{}{-}}\NormalTok{ myDataAfterPCA}\SpecialCharTok{$}\NormalTok{rotation}
+\NormalTok{a2}\OtherTok{\textless{}{-}}\NormalTok{myDataAfterPCA}\SpecialCharTok{$}\NormalTok{x}
+\CommentTok{\#we multiply original data with loadings to get scores}
+\NormalTok{x1}\OtherTok{\textless{}{-}}\FunctionTok{data.matrix}\NormalTok{(dataOriginal)}
+\NormalTok{x2}\OtherTok{\textless{}{-}}\FunctionTok{data.matrix}\NormalTok{(myDataAfterPCA}\SpecialCharTok{$}\NormalTok{rotation)}
+\CommentTok{\#a2 are the scores}
+\NormalTok{a2}\OtherTok{\textless{}{-}}\NormalTok{x1}\SpecialCharTok{\%*\%}\NormalTok{x2}
+\CommentTok{\#a2\textless{}{-}myDataAfterPCA$x \#this is the one to slice}
+\CommentTok{\#summary(a2)}
+\CommentTok{\#we slice the scores depending on the amount of components we want}
+\NormalTok{data3PCA}\OtherTok{\textless{}{-}}\FunctionTok{as.data.frame}\NormalTok{(a2[,}\DecValTok{1}\SpecialCharTok{:}\DecValTok{3}\NormalTok{])}
+\NormalTok{data4PCA}\OtherTok{\textless{}{-}}\FunctionTok{as.data.frame}\NormalTok{(a2[,}\DecValTok{1}\SpecialCharTok{:}\DecValTok{4}\NormalTok{])}
+\NormalTok{data13PCA}\OtherTok{\textless{}{-}}\FunctionTok{as.data.frame}\NormalTok{(a2[,}\DecValTok{1}\SpecialCharTok{:}\DecValTok{13}\NormalTok{])}
+
+\CommentTok{\#binds response variable to data}
+\NormalTok{s4}\OtherTok{\textless{}{-}}\FunctionTok{cbind}\NormalTok{(y,data4PCA)}
+\NormalTok{s3}\OtherTok{\textless{}{-}}\FunctionTok{cbind}\NormalTok{(y,data3PCA)}
+\NormalTok{s13}\OtherTok{\textless{}{-}}\FunctionTok{cbind}\NormalTok{(y,data13PCA)}
+\CommentTok{\#s13}
+\CommentTok{\#we should split again }
+\CommentTok{\#for model with 3 pc}
+\NormalTok{train3\_size}\OtherTok{\textless{}{-}}\FunctionTok{nrow}\NormalTok{(s3)}\SpecialCharTok{/}\DecValTok{3}
+\NormalTok{train3 }\OtherTok{\textless{}{-}}  \FunctionTok{sample}\NormalTok{(}\DecValTok{1}\SpecialCharTok{:}\FunctionTok{nrow}\NormalTok{(s3), train3\_size) }\CommentTok{\#sample first row to final  }
+\NormalTok{test3 }\OtherTok{\textless{}{-}}  \SpecialCharTok{{-}}\NormalTok{train3 }\CommentTok{\#all other rows (rows not in trian)}
+\NormalTok{data\_train3 }\OtherTok{\textless{}{-}}\NormalTok{  s3[train3, ]}
+\NormalTok{data\_test3 }\OtherTok{\textless{}{-}}\NormalTok{  s3[test3, ]}
+\NormalTok{lm3PC }\OtherTok{\textless{}{-}}  \FunctionTok{lm}\NormalTok{(y }\SpecialCharTok{\textasciitilde{}}\NormalTok{ . , }\AttributeTok{data =}\NormalTok{ data\_train3)}
+\NormalTok{lmpredict3 }\OtherTok{\textless{}{-}}  \FunctionTok{predict}\NormalTok{(lm3PC, data\_test3)}
+\FunctionTok{summary}\NormalTok{(lm3PC)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## lm(formula = y ~ ., data = data_train3)
+## 
+## Residuals:
+##     Min      1Q  Median      3Q     Max 
+## -562.93 -139.25  -10.87  118.98 1614.73 
+## 
+## Coefficients:
+##              Estimate Std. Error t value Pr(>|t|)    
+## (Intercept) -291.2116    71.4824  -4.074 0.000105 ***
+## PC1            1.3291     0.1021  13.022  < 2e-16 ***
+## PC2            1.4315     0.1440   9.938 8.74e-16 ***
+## PC3           -0.7993     0.2606  -3.067 0.002919 ** 
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 264.6 on 83 degrees of freedom
+## Multiple R-squared:  0.7457, Adjusted R-squared:  0.7365 
+## F-statistic: 81.12 on 3 and 83 DF,  p-value: < 2.2e-16
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{mean}\NormalTok{((data\_testB[, }\StringTok{"Salary"}\NormalTok{] }\SpecialCharTok{{-}}\NormalTok{ lmpredict3)}\SpecialCharTok{\^{}}\DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 52879.18
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot}\NormalTok{(lm3PC,}\AttributeTok{which=}\FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{,}\DecValTok{2}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{LSEMLProyecto_files/figure-latex/unnamed-chunk-7-1.pdf}
+\includegraphics{LSEMLProyecto_files/figure-latex/unnamed-chunk-7-2.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#for model with 4 PC}
+\NormalTok{train4\_size}\OtherTok{\textless{}{-}}\FunctionTok{nrow}\NormalTok{(s4)}\SpecialCharTok{/}\DecValTok{3}
+\NormalTok{train4 }\OtherTok{\textless{}{-}}  \FunctionTok{sample}\NormalTok{(}\DecValTok{1}\SpecialCharTok{:}\FunctionTok{nrow}\NormalTok{(s4), train4\_size) }\CommentTok{\#sample first row to final  }
+\NormalTok{test4 }\OtherTok{\textless{}{-}}  \SpecialCharTok{{-}}\NormalTok{train4 }\CommentTok{\#all other rows (rows not in trian)}
+\NormalTok{data\_train4 }\OtherTok{\textless{}{-}}\NormalTok{  s4[train4, ]}
+\NormalTok{data\_test4 }\OtherTok{\textless{}{-}}\NormalTok{  s4[test4, ]}
+\NormalTok{lm4PC }\OtherTok{\textless{}{-}}  \FunctionTok{lm}\NormalTok{(y }\SpecialCharTok{\textasciitilde{}}\NormalTok{ . , }\AttributeTok{data =}\NormalTok{ data\_train4)}
+\NormalTok{lmpredict4 }\OtherTok{\textless{}{-}}  \FunctionTok{predict}\NormalTok{(lm4PC, data\_test4)}
+\FunctionTok{summary}\NormalTok{(lm4PC)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## lm(formula = y ~ ., data = data_train4)
+## 
+## Residuals:
+##     Min      1Q  Median      3Q     Max 
+## -381.73 -102.88    6.58   87.30  476.66 
+## 
+## Coefficients:
+##               Estimate Std. Error t value Pr(>|t|)    
+## (Intercept) -258.17730   52.86904  -4.883 5.08e-06 ***
+## PC1            0.79843    0.11402   7.002 6.35e-10 ***
+## PC2            0.85425    0.14607   5.848 9.78e-08 ***
+## PC3           -0.08269    0.18527  -0.446    0.657    
+## PC4            0.48441    0.09914   4.886 5.02e-06 ***
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 172.3 on 82 degrees of freedom
+## Multiple R-squared:  0.8195, Adjusted R-squared:  0.8107 
+## F-statistic: 93.07 on 4 and 82 DF,  p-value: < 2.2e-16
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{mean}\NormalTok{((data\_testB[, }\StringTok{"Salary"}\NormalTok{] }\SpecialCharTok{{-}}\NormalTok{ lmpredict4)}\SpecialCharTok{\^{}}\DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 271998.8
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot}\NormalTok{(lm4PC,}\AttributeTok{which=}\FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{,}\DecValTok{2}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{LSEMLProyecto_files/figure-latex/unnamed-chunk-7-3.pdf}
+\includegraphics{LSEMLProyecto_files/figure-latex/unnamed-chunk-7-4.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#for model with 13 PC}
+\NormalTok{train13\_size}\OtherTok{\textless{}{-}}\FunctionTok{nrow}\NormalTok{(s13)}\SpecialCharTok{/}\DecValTok{3}
+\NormalTok{train13 }\OtherTok{\textless{}{-}}  \FunctionTok{sample}\NormalTok{(}\DecValTok{1}\SpecialCharTok{:}\FunctionTok{nrow}\NormalTok{(s13), train13\_size) }\CommentTok{\#sample first row to final  }
+\NormalTok{test13 }\OtherTok{\textless{}{-}}  \SpecialCharTok{{-}}\NormalTok{train13 }\CommentTok{\#all other rows (rows not in trian)}
+\NormalTok{data\_train13 }\OtherTok{\textless{}{-}}\NormalTok{  s13[train13, ]}
+\NormalTok{data\_test13 }\OtherTok{\textless{}{-}}\NormalTok{  s13[test13, ]}
+\NormalTok{lm13PC }\OtherTok{\textless{}{-}}  \FunctionTok{lm}\NormalTok{(y }\SpecialCharTok{\textasciitilde{}}\NormalTok{ . , }\AttributeTok{data =}\NormalTok{ data\_train13)}
+\NormalTok{lmpredict13 }\OtherTok{\textless{}{-}}  \FunctionTok{predict}\NormalTok{(lm13PC, data\_test13)}
+\FunctionTok{summary}\NormalTok{(lm13PC)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Call:
+## lm(formula = y ~ ., data = data_train13)
+## 
+## Residuals:
+##      Min       1Q   Median       3Q      Max 
+## -1.50138 -0.38238  0.02883  0.35579  1.50974 
+## 
+## Coefficients:
+##              Estimate Std. Error  t value Pr(>|t|)    
+## (Intercept) -0.339281   0.282019   -1.203    0.233    
+## PC1          0.297161   0.003037   97.852  < 2e-16 ***
+## PC2          0.045764   0.004629    9.885 4.15e-15 ***
+## PC3         -0.002777   0.011995   -0.232    0.818    
+## PC4          0.244812   0.002151  113.794  < 2e-16 ***
+## PC5         -0.662252   0.006517 -101.612  < 2e-16 ***
+## PC6         -0.401808   0.008685  -46.262  < 2e-16 ***
+## PC7         -0.290077   0.008256  -35.134  < 2e-16 ***
+## PC8         -0.205701   0.011343  -18.134  < 2e-16 ***
+## PC9          0.249092   0.005949   41.869  < 2e-16 ***
+## PC10        -0.004257   0.007557   -0.563    0.575    
+## PC11        -0.270676   0.006788  -39.878  < 2e-16 ***
+## PC12         0.058895   0.006239    9.440 2.80e-14 ***
+## PC13         0.098954   0.005986   16.531  < 2e-16 ***
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## Residual standard error: 0.6704 on 73 degrees of freedom
+## Multiple R-squared:      1,  Adjusted R-squared:      1 
+## F-statistic: 2.111e+06 on 13 and 73 DF,  p-value: < 2.2e-16
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{mean}\NormalTok{((data\_testB[, }\StringTok{"Salary"}\NormalTok{] }\SpecialCharTok{{-}}\NormalTok{ lmpredict13)}\SpecialCharTok{\^{}}\DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 357139.6
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot}\NormalTok{(lm13PC,}\AttributeTok{which=}\FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{,}\DecValTok{2}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{LSEMLProyecto_files/figure-latex/unnamed-chunk-7-5.pdf}
+\includegraphics{LSEMLProyecto_files/figure-latex/unnamed-chunk-7-6.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#lm1\textless{}{-}lm(y\textasciitilde{}.,data=s3)}
+\CommentTok{\#lm2\textless{}{-}lm(y\textasciitilde{}.,data=s4)}
+\CommentTok{\#lm3\textless{}{-}lm(y\textasciitilde{}.,data=s13)}
+\CommentTok{\#summary(lm1)}
+\CommentTok{\#summary(lm2)}
+\CommentTok{\#summary(lm3)}
+\CommentTok{\#plot(lm3)}
+\CommentTok{\#plot(lm1,which=c(1,2))}
+\CommentTok{\#plot(lm2,which=c(1,2))}
+\CommentTok{\#plot(lm3,which=c(1,2))}
+\end{Highlighting}
+\end{Shaded}
+
+WE now have 4 models, lets caculate criteria
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#Firt RMSE}
+\FunctionTok{print}\NormalTok{(}\StringTok{"RMSE"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] "RMSE"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{sqrt}\NormalTok{(}\FunctionTok{mean}\NormalTok{(lm\_trainB}\SpecialCharTok{$}\NormalTok{residuals}\SpecialCharTok{\^{}}\DecValTok{2}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 303.2198
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{sqrt}\NormalTok{(}\FunctionTok{mean}\NormalTok{(lm3PC}\SpecialCharTok{$}\NormalTok{residuals}\SpecialCharTok{\^{}}\DecValTok{2}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 258.4246
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{sqrt}\NormalTok{(}\FunctionTok{mean}\NormalTok{(lm4PC}\SpecialCharTok{$}\NormalTok{residuals}\SpecialCharTok{\^{}}\DecValTok{2}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 167.2632
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{sqrt}\NormalTok{(}\FunctionTok{mean}\NormalTok{(lm13PC}\SpecialCharTok{$}\NormalTok{residuals}\SpecialCharTok{\^{}}\DecValTok{2}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 0.6140706
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{print}\NormalTok{(}\StringTok{"MSE"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] "MSE"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#WE already did MSE}
+\FunctionTok{mean}\NormalTok{((data\_testB[, }\StringTok{"Salary"}\NormalTok{] }\SpecialCharTok{{-}}\NormalTok{ lm\_predB)}\SpecialCharTok{\^{}}\DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 155539.8
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{mean}\NormalTok{((data\_test3[, }\StringTok{"y"}\NormalTok{] }\SpecialCharTok{{-}}\NormalTok{ lmpredict3)}\SpecialCharTok{\^{}}\DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 52879.18
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{mean}\NormalTok{((data\_test4[, }\StringTok{"y"}\NormalTok{] }\SpecialCharTok{{-}}\NormalTok{ lmpredict4)}\SpecialCharTok{\^{}}\DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 80705.02
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{mean}\NormalTok{((data\_test13[, }\StringTok{"y"}\NormalTok{] }\SpecialCharTok{{-}}\NormalTok{ lmpredict13)}\SpecialCharTok{\^{}}\DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 0.6339525
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#now AIC}
+\FunctionTok{print}\NormalTok{(}\StringTok{"AIC"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] "AIC"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(stats)}
+\FunctionTok{extractAIC}\NormalTok{(lm\_trainB)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1]   17.000 1028.316
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{extractAIC}\NormalTok{(lm3PC)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1]   4.0000 974.5011
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{extractAIC}\NormalTok{(lm4PC)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1]   5.0000 900.8049
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{extractAIC}\NormalTok{(lm13PC)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1]  14.00000 -56.85031
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#now BIC}
+\FunctionTok{print}\NormalTok{(}\StringTok{"BIC"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] "BIC"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(flexmix)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Loading required package: lattice
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{BIC}\NormalTok{(lm\_trainB)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 1321.597
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{BIC}\NormalTok{(lm3PC)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 1235.726
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{BIC}\NormalTok{(lm4PC)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 1164.496
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{BIC}\NormalTok{(lm13PC)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 229.0336
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#we also have residual stamdard error and multiple r{-}squared}
+\end{Highlighting}
+\end{Shaded}
+
+\hypertarget{including-plots}{%
+\subsection{Including Plots}\label{including-plots}}
+
+You can also embed plots, for example:
+
+\begin{verbatim}
+## [1] 263  17
+\end{verbatim}
+
+\begin{verbatim}
+## [1] 17 17
+\end{verbatim}
+
+\begin{verbatim}
+##                   AtBat Hits HmRun Runs RBI Walks Years CAtBat CHits CHmRun
+## -Alan Ashby         315   81     7   24  38    39    14   3449   835     69
+## -Alvin Davis        479  130    18   66  72    76     3   1624   457     63
+## -Andres Galarraga   321   87    10   39  42    30     2    396   101     12
+## -Alfredo Griffin    594  169     4   74  51    35    11   4408  1133     19
+## -Al Newman          185   37     1   23   8    21     2    214    42      1
+## -Argenis Salazar    298   73     0   24  24     7     3    509   108      0
+## -Alan Trammell      574  159    21  107  75    59    10   4631  1300     90
+## -Alex Trevino       202   53     4   31  26    27     9   1876   467     15
+## -Andy VanSlyke      418  113    13   48  61    47     4   1512   392     41
+## -Bill Almon         196   43     7   29  27    30    13   3231   825     36
+## -Buddy Biancalana   190   46     2   24   8    15     5    479   102      5
+## -Bobby Bonilla      426  109     3   55  43    62     1    426   109      3
+## -Bill Buckner       629  168    18   73 102    40    18   8424  2464    164
+## -Brett Butler       587  163     4   92  51    70     6   2695   747     17
+## -Bob Dernier        324   73     4   32  18    22     7   1931   491     13
+## -Bo Diaz            474  129    10   50  56    40    10   2331   604     61
+## -Bill Doran         550  152     6   92  37    81     5   2308   633     32
+## -Brian Downing      513  137    20   90  95    90    14   5201  1382    166
+## -Billy Hatcher      419  108     6   55  36    22     3    591   149      8
+## -Brook Jacoby       583  168    17   83  80    56     5   1646   452     44
+## -Bob Kearney        204   49     6   23  25    12     7   1309   308     27
+## -Bill Madlock       379  106    10   38  60    30    14   6207  1906    146
+## -Bob Melvin         268   60     5   24  25    15     2    350    78      5
+## -BillyJo Robidoux   181   41     1   15  21    33     2    232    50      4
+## -Chris Bando        254   68     2   28  26    22     6    999   236     21
+## -Chris Brown        416  132     7   57  49    33     3    932   273     24
+## -Curt Ford          214   53     2   30  29    23     2    226    59      2
+## -Carney Lansford    591  168    19   80  72    39     9   4478  1307    113
+## -Candy Maldonado    405  102    18   49  85    20     6    950   231     29
+## -Carmelo Martinez   244   58     9   28  25    35     4   1335   333     49
+## -Cory Snyder        416  113    24   58  69    16     1    416   113     24
+## -Chris Speier       155   44     6   21  23    15    16   6631  1634     98
+## -Dave Anderson      216   53     1   31  15    22     4    926   210      9
+## -Daryl Boston       199   53     5   29  22    21     3    514   120      8
+## -Darnell Coles      521  142    20   67  86    45     4    815   205     22
+## -Darrell Evans      507  122    29   78  85    91    18   7761  1947    347
+## -Dwight Evans       529  137    26   86  97    97    15   6661  1785    291
+## -Damaso Garcia      424  119     6   57  46    13     9   3651  1046     32
+## -Dan Gladden        351   97     4   55  29    39     4   1258   353     16
+## -Dave Henderson     388  103    15   59  47    39     6   2174   555     80
+## -Donnie Hill        339   96     4   37  29    23     4   1064   290     11
+## -Davey Lopes        255   70     7   49  35    43    15   6311  1661    154
+## -Don Mattingly      677  238    31  117 113    53     5   2223   737     93
+## -Dwayne Murphy      329   83     9   50  39    56     9   3828   948    145
+## -Dave Parker        637  174    31   89 116    56    14   6727  2024    247
+## -Dan Pasqua         280   82    16   44  45    47     2    428   113     25
+## -Darrell Porter     155   41    12   21  29    22    16   5409  1338    181
+## -Dick Schofield     458  114    13   67  57    48     4   1350   298     28
+## -Don Slaught        314   83    13   39  46    16     5   1457   405     28
+## -Denny Walling      382  119    13   54  58    36    12   2133   594     41
+## -Dave Winfield      565  148    24   90 104    77    14   7287  2083    305
+## -Eddie Milner       424  110    15   70  47    36     7   2130   544     38
+## -Ed Romero          233   49     2   41  23    18     8   1350   336      7
+## -Frank White        566  154    22   76  84    43    14   6100  1583    131
+## -Glenn Braggs       215   51     4   19  18    11     1    215    51      4
+## -George Brett       441  128    16   70  73    80    14   6675  2095    209
+## -Gary Carter        490  125    24   81 105    62    13   6063  1646    271
+## -Glenn Davis        574  152    31   91 101    64     3    985   260     53
+## -Gary Gaetti        596  171    34   91 108    52     6   2862   728    107
+## -Greg Gagne         472  118    12   63  54    30     4    793   187     14
+## -George Hendrick    283   77    14   45  47    26    16   6840  1910    259
+## -Glenn Hubbard      408   94     4   42  36    66     9   3573   866     59
+## -Garth Iorg         327   85     3   30  44    20     8   2140   568     16
+## -Gary Matthews      370   96    21   49  46    60    15   6986  1972    231
+## -Graig Nettles      354   77    16   36  55    41    20   8716  2172    384
+## -Gary Pettis        539  139     5   93  58    69     5   1469   369     12
+## -Garry Templeton    510  126     2   42  44    35    11   5562  1578     44
+## -Gary Ward          380  120     5   54  51    31     8   3118   900     92
+## -Glenn Wilson       584  158    15   70  84    42     5   2358   636     58
+## -Harold Baines      570  169    21   72  88    38     7   3754  1077    140
+## -Hubie Brooks       306  104    14   50  58    25     7   2954   822     55
+## -Howard Johnson     220   54    10   30  39    31     5   1185   299     40
+## -Harold Reynolds    445   99     1   46  24    29     4    618   129      1
+## -Harry Spilman      143   39     5   18  30    15     9    639   151     16
+## -Juan Beniquez      343  103     6   48  36    40    15   4338  1193     70
+## -John Cangelosi     438  103     2   65  32    71     2    440   103      2
+## -Jose Canseco       600  144    33   85 117    65     2    696   173     38
+## -Jack Clark         232   55     9   34  23    45    12   4405  1213    194
+## -Jim Dwyer          160   39     8   18  31    22    14   2128   543     56
+## -Julio Franco       599  183    10   80  74    32     5   2482   715     27
+## -Jim Gantner        497  136     7   58  38    26    11   3871  1066     40
+## -Johnny Grubb       210   70    13   32  51    28    15   4040  1130     97
+## -Jim Morrison       537  147    23   58  88    47    10   2744   730     97
+## -Jerry Mumphrey     309   94     5   37  32    26    13   4618  1330     57
+## -Jim Presley        616  163    27   83 107    32     3   1437   377     65
+## -Jeff Reed          165   39     2   13   9    16     3    196    44      2
+## -Jerry Royster      257   66     5   31  26    32    14   3910   979     33
+## -Joel Skinner       315   73     5   23  37    16     4    450   108      6
+## -Joel Youngblood    184   47     5   20  28    18    11   3327   890     74
+## -Kal Daniels        181   58     6   34  23    22     1    181    58      6
+## -Kirk Gibson        441  118    28   84  86    68     8   2723   750    126
+## -Ken Griffey        490  150    21   69  58    35    14   6126  1839    121
+## -Keith Hernandez    551  171    13   94  83    94    13   6090  1840    128
+## -Kent Hrbek         550  147    29   85  91    71     6   2816   815    117
+## -Ken Landreaux      283   74     4   34  29    22    10   3919  1062     85
+## -Keith Moreland     586  159    12   72  79    53     9   3082   880     83
+## -Ken Oberkfell      503  136     5   62  48    83    10   3423   970     20
+## -Ken Phelps         344   85    24   69  64    88     7    911   214     64
+## -Kirby Puckett      680  223    31  119  96    34     3   1928   587     35
+## -Leon Durham        484  127    20   66  65    67     7   3006   844    116
+## -Len Dykstra        431  127     8   77  45    58     2    667   187      9
+## -Larry Herndon      283   70     8   33  37    27    12   4479  1222     94
+## -Lee Lacy           491  141    11   77  47    37    15   4291  1240     84
+## -Len Matuszek       199   52     9   26  28    21     6    805   191     30
+## -Lloyd Moseby       589  149    21   89  86    64     7   3558   928    102
+## -Larry Parrish      464  128    28   67  94    52    13   5829  1552    210
+## -Larry Sheets       338   92    18   42  60    21     3    682   185     36
+## -Lou Whitaker       584  157    20   95  73    63    10   4704  1320     93
+## -Mike Aldrete       216   54     2   27  25    33     1    216    54      2
+## -Marty Barrett      625  179     4   94  60    65     5   1696   476     12
+## -Mike Davis         489  131    19   77  55    34     7   2051   549     62
+## -Mike Easler        490  148    14   64  78    49    13   3400  1000    113
+## -Mike Heath         288   65     8   30  36    27     9   2815   698     55
+## -Mike LaValliere    303   71     3   18  30    36     3    344    76      3
+## -Mike Marshall      330   77    19   47  53    27     6   1928   516     90
+## -Mark Salas         258   60     8   28  33    18     3    638   170     17
+## -Mike Scioscia      374   94     5   36  26    62     7   1968   519     26
+## -Milt Thompson      299   75     6   38  23    26     3    580   160      8
+## -Mitch Webster      576  167     8   89  49    57     4    822   232     19
+## -Mike Young         369   93     9   43  42    49     5   1258   323     54
+## -Ozzie Guillen      547  137     2   58  47    12     2   1038   271      3
+## -Ozzie Smith        514  144     0   67  54    79     9   4739  1169     13
+## -Ozzie Virgil       359   80    15   45  48    63     7   1493   359     61
+## -Phil Bradley       526  163    12   88  50    77     4   1556   470     38
+## -Phil Garner        313   83     9   43  41    30    14   5885  1543    104
+## -Pete Incaviglia    540  135    30   82  88    55     1    540   135     30
+## -Paul Molitor       437  123     9   62  55    40     9   4139  1203     79
+## -Pat Sheridan       236   56     6   41  19    21     5   1257   329     24
+## -Rafael Belliard    309   72     0   33  31    26     5    354    82      0
+## -Rick Burleson      271   77     5   35  29    33    12   4933  1358     48
+## -Randy Bush         357   96     7   50  45    39     5   1394   344     43
+## -Rob Deer           466  108    33   75  86    72     3    652   142     44
+## -Ron Hassey         341  110     9   45  49    46     9   2331   658     50
+## -Reggie Jackson     419  101    18   65  58    92    20   9528  2510    548
+## -Ron Kittle         376   82    21   42  60    35     5   1770   408    115
+## -Ray Knight         486  145    11   51  76    40    11   3967  1102     67
+## -Rance Mulliniks    348   90    11   50  45    43    10   2288   614     43
+## -Rafael Ramirez     496  119     8   57  33    21     7   3358   882     36
+## -Ron Roenicke       275   68     5   42  42    61     6    961   238     16
+## -Ryne Sandberg      627  178    14   68  76    46     6   3146   902     74
+## -Roy Smalley        459  113    20   59  57    68    12   5348  1369    155
+## -Robby Thompson     549  149     7   73  47    42     1    549   149      7
+## -Rob Wilfong        288   63     3   25  33    16    10   2682   667     38
+## -Robin Yount        522  163     9   82  46    62    13   7037  2019    153
+## -Steve Balboni      512  117    29   54  88    43     6   1750   412    100
+## -Scott Bradley      220   66     5   20  28    13     3    290    80      5
+## -Sid Bream          522  140    16   73  77    60     4    730   185     22
+## -Steve Buechele     461  112    18   54  54    35     2    680   160     24
+## -Shawon Dunston     581  145    17   66  68    21     2    831   210     21
+## -Scott Fletcher     530  159     3   82  50    47     6   1619   426     11
+## -Steve Garvey       557  142    21   58  81    23    18   8759  2583    271
+## -Steve Jeltz        439   96     0   44  36    65     4    711   148      1
+## -Spike Owen         528  122     1   67  45    51     4   1716   403     12
+## -Steve Sax          633  210     6   91  56    59     6   3070   872     19
+## -Tom Brunansky      593  152    23   69  75    53     6   2765   686    133
+## -Tony Fernandez     687  213    10   91  65    27     4   1518   448     15
+## -Tim Flannery       368  103     3   48  28    54     8   1897   493      9
+## -Tom Foley          263   70     1   26  23    30     4    888   220      9
+## -Tommy Herr         559  141     2   48  61    73     8   3162   874     16
+## -Terry Kennedy       19    4     1    2   3     1     1     19     4      1
+## -Tom Paciorek       213   61     4   17  22     3    17   4061  1145     83
+## -Tony Pena          510  147    10   56  52    53     7   2872   821     63
+## -Terry Pendleton    578  138     1   56  59    34     3   1399   357      7
+## -Tony Phillips      441  113     5   76  52    76     5   1546   397     17
+## -Terry Puhl         172   42     3   17  14    15    10   4086  1150     57
+## -Ted Simmons        127   32     4   14  25    12    19   8396  2402    242
+## -Tim Teufel         279   69     4   35  31    32     4   1359   355     31
+## -Tim Wallach        480  112    18   50  71    44     7   3031   771    110
+## -Von Hayes          610  186    19  107  98    74     6   2728   753     69
+## -Wally Backman      387  124     1   67  27    36     7   1775   506      6
+## -Wade Boggs         580  207     8  107  71   105     5   2778   978     32
+## -Will Clark         408  117    11   66  41    34     1    408   117     11
+## -Wally Joyner       593  172    22   82 100    57     1    593   172     22
+## -Willie McGee       497  127     7   65  48    37     5   2703   806     32
+## -Willie Randolph    492  136     5   76  50    94    12   5511  1511     39
+## -Willie Wilson      631  170     9   77  44    31    11   4908  1457     30
+##                   CRuns CRBI CWalks PutOuts Assists Errors   Salary
+## -Alan Ashby         321  414    375     632      43     10  475.000
+## -Alvin Davis        224  266    263     880      82     14  480.000
+## -Andres Galarraga    48   46     33     805      40      4   91.500
+## -Alfredo Griffin    501  336    194     282     421     25  750.000
+## -Al Newman           30    9     24      76     127      7   70.000
+## -Argenis Salazar     41   37     12     121     283      9  100.000
+## -Alan Trammell      702  504    488     238     445     22  517.143
+## -Alex Trevino       192  186    161     304      45     11  512.500
+## -Andy VanSlyke      205  204    203     211      11      7  550.000
+## -Bill Almon         376  290    238      80      45      8  240.000
+## -Buddy Biancalana    65   23     39     102     177     16  175.000
+## -Bobby Bonilla       55   43     62     361      22      2  115.000
+## -Bill Buckner      1008 1072    402    1067     157     14  776.667
+## -Brett Butler       442  198    317     434       9      3  765.000
+## -Bob Dernier        291  108    180     222       3      3  708.333
+## -Bo Diaz            246  327    166     732      83     13  750.000
+## -Bill Doran         349  182    308     262     329     16  625.000
+## -Brian Downing      763  734    784     267       5      3  900.000
+## -Billy Hatcher       80   46     31     226       7      4  110.000
+## -Brook Jacoby       219  208    136     109     292     25  612.500
+## -Bob Kearney        126  132     66     419      46      5  300.000
+## -Bill Madlock       859  803    571      72     170     24  850.000
+## -Bob Melvin          34   29     18     442      59      6   90.000
+## -BillyJo Robidoux    20   29     45     326      29      5   67.500
+## -Chris Bando        108  117    118     359      30      4  305.000
+## -Chris Brown        113  121     80      73     177     18  215.000
+## -Curt Ford           32   32     27     109       7      3   70.000
+## -Carney Lansford    634  563    319      67     147      4 1200.000
+## -Candy Maldonado     99  138     64     161      10      3  415.000
+## -Carmelo Martinez   164  179    194     142      14      2  340.000
+## -Cory Snyder         58   69     16     203      70     10   90.000
+## -Chris Speier       698  661    777      53      88      3  275.000
+## -Dave Anderson      118   69    114      73     152     11  225.000
+## -Daryl Boston        57   40     39     152       3      5   75.000
+## -Darnell Coles       99  103     78     107     242     23  105.000
+## -Darrell Evans     1175 1152   1380     808     108      2  535.000
+## -Dwight Evans      1082  949    989     280      10      5  933.333
+## -Damaso Garcia      461  301    112     224     286      8  850.000
+## -Dan Gladden        196  110    117     226       7      3  210.000
+## -Dave Henderson     285  274    186     182       9      4  325.000
+## -Donnie Hill        123  108     55     104     213      9  275.000
+## -Davey Lopes       1019  608    820      51      54      8  450.000
+## -Don Mattingly      349  401    171    1377     100      6 1975.000
+## -Dwayne Murphy      575  528    635     276       6      2  600.000
+## -Dave Parker        978 1093    495     278       9      9 1041.667
+## -Dan Pasqua          61   70     63     148       4      2  110.000
+## -Darrell Porter     746  805    875     165       9      1  260.000
+## -Dick Schofield     160  123    122     246     389     18  475.000
+## -Don Slaught        156  159     76     533      40      4  431.500
+## -Denny Walling      287  294    227      59     156      9  595.000
+## -Dave Winfield     1135 1234    791     292       9      5 1861.460
+## -Eddie Milner       335  174    258     292       6      3  490.000
+## -Ed Romero          166  122    106     102     132     10  375.000
+## -Frank White        743  693    300     316     439     10  750.000
+## -Glenn Braggs        19   18     11     116       5     12   70.000
+## -George Brett      1072 1050    695      97     218     16 1500.000
+## -Gary Carter        847  999    680     869      62      8 1925.571
+## -Glenn Davis        148  173     95    1253     111     11  215.000
+## -Gary Gaetti        361  401    224     118     334     21  900.000
+## -Greg Gagne         102   80     50     228     377     26  155.000
+## -George Hendrick    915 1067    546     144       6      5  700.000
+## -Glenn Hubbard      429  365    410     282     487     19  535.000
+## -Garth Iorg         216  208     93      91     185     12  362.500
+## -Gary Matthews     1070  955    921     137       5      9  733.333
+## -Graig Nettles     1172 1267   1057      83     174     16  200.000
+## -Gary Pettis        247  126    198     462       9      7  400.000
+## -Garry Templeton    703  519    256     207     358     20  737.500
+## -Gary Ward          444  419    240     237       8      1  600.000
+## -Glenn Wilson       265  316    134     331      20      4  662.500
+## -Harold Baines      492  589    263     295      15      5  950.000
+## -Hubie Brooks       313  377    187     116     222     15  750.000
+## -Howard Johnson     145  154    128      50     136     20  297.500
+## -Harold Reynolds     72   31     48     278     415     16   87.500
+## -Harry Spilman       80   97     61     138      15      1  175.000
+## -Juan Beniquez      581  421    325     211      56     13  430.000
+## -John Cangelosi      67   32     71     276       7      9  100.000
+## -Jose Canseco       101  130     69     319       4     14  165.000
+## -Jack Clark         702  705    625     623      35      3 1300.000
+## -Jim Dwyer          304  268    298      33       3      0  275.000
+## -Julio Franco       330  326    158     231     374     18  775.000
+## -Jim Gantner        450  367    241     304     347     10  850.000
+## -Johnny Grubb       544  462    551       0       0      0  365.000
+## -Jim Morrison       302  351    174      92     257     20  277.500
+## -Jerry Mumphrey     616  522    436     161       3      3  600.000
+## -Jim Presley        181  227     82     110     308     15  200.000
+## -Jeff Reed           18   10     18     332      19      2   75.000
+## -Jerry Royster      518  324    382      87     166     14  250.000
+## -Joel Skinner        38   46     28     227      15      3  110.000
+## -Joel Youngblood    419  382    304      49       2      0  450.000
+## -Kal Daniels         34   23     22      88       0      3   86.500
+## -Kirk Gibson        433  420    309     190       2      2 1300.000
+## -Ken Griffey        983  707    600      96       5      3 1000.000
+## -Keith Hernandez    969  900    917    1199     149      5 1800.000
+## -Kent Hrbek         405  474    319    1218     104     10 1310.000
+## -Ken Landreaux      505  456    283     145       5      7  737.500
+## -Keith Moreland     363  477    295     181      13      4 1043.333
+## -Ken Oberkfell      408  303    414      65     258      8  725.000
+## -Ken Phelps         150  156    187       0       0      0  300.000
+## -Kirby Puckett      262  201     91     429       8      6  365.000
+## -Leon Durham        436  458    377    1231      80      7 1183.333
+## -Len Dykstra        117   64     88     283       8      3  202.500
+## -Larry Herndon      557  483    307     156       2      2  225.000
+## -Lee Lacy           615  430    340     239       8      2  525.000
+## -Len Matuszek       113  119     87     235      22      5  265.000
+## -Lloyd Moseby       513  471    351     371       6      6  787.500
+## -Larry Parrish      740  840    452       0       0      0  587.500
+## -Larry Sheets        88  112     50       0       0      0  145.000
+## -Lou Whitaker       724  522    576     276     421     11  420.000
+## -Mike Aldrete        27   25     33     317      36      1   75.000
+## -Marty Barrett      216  163    166     303     450     14  575.000
+## -Mike Davis         300  263    153     310       9      9  780.000
+## -Mike Easler        445  491    301       0       0      0  700.000
+## -Mike Heath         315  325    189     259      30     10  650.000
+## -Mike LaValliere     20   36     45     468      47      6  100.000
+## -Mike Marshall      247  288    161     149       8      6  670.000
+## -Mark Salas          80   75     36     358      32      8  137.000
+## -Mike Scioscia      181  199    288     756      64     15  875.000
+## -Milt Thompson       71   33     44     212       1      2  140.000
+## -Mitch Webster      132   83     79     325      12      8  210.000
+## -Mike Young         181  177    157     149       1      6  350.000
+## -Ozzie Guillen      129   80     24     261     459     22  175.000
+## -Ozzie Smith        583  374    528     229     453     15 1940.000
+## -Ozzie Virgil       176  202    175     682      93     13  700.000
+## -Phil Bradley       245  167    174     250      11      1  750.000
+## -Phil Garner        751  714    535      58     141     23  450.000
+## -Pete Incaviglia     82   88     55     157       6     14  172.000
+## -Paul Molitor       676  390    364      82     170     15 1260.000
+## -Pat Sheridan       166  125    105     172       1      4  190.000
+## -Rafael Belliard     41   32     26     117     269     12  130.000
+## -Rick Burleson      630  435    403      62      90      3  450.000
+## -Randy Bush         178  192    136     167       2      4  300.000
+## -Rob Deer           102  109    102     286       8      8  215.000
+## -Ron Hassey         249  322    274     251       9      4  560.000
+## -Reggie Jackson    1509 1659   1342       0       0      0  487.500
+## -Ron Kittle         238  299    157       0       0      0  425.000
+## -Ray Knight         410  497    284      88     204     16  500.000
+## -Rance Mulliniks    295  273    269      60     176      6  450.000
+## -Rafael Ramirez     365  280    165     155     371     29  875.000
+## -Ron Roenicke       128  104    172     181       3      2  191.000
+## -Ryne Sandberg      494  345    242     309     492      5  740.000
+## -Roy Smalley        713  660    735       0       0      0  740.000
+## -Robby Thompson      73   47     42     255     450     17  140.000
+## -Rob Wilfong        315  259    204     135     257      7  341.667
+## -Robin Yount       1043  827    535     352       9      1 1000.000
+## -Steve Balboni      204  276    155    1236      98     18  100.000
+## -Scott Bradley       27   31     15     281      21      3   90.000
+## -Sid Bream           93  106     86    1320     166     17  200.000
+## -Steve Buechele      76   75     49     111     226     11  135.000
+## -Shawon Dunston     106   86     40     320     465     32  155.000
+## -Scott Fletcher     218  149    163     196     354     15  475.000
+## -Steve Garvey      1138 1299    478    1160      53      7 1450.000
+## -Steve Jeltz         68   56     99     229     406     22  150.000
+## -Spike Owen         211  146    155     209     372     17  350.000
+## -Steve Sax          420  230    274     367     432     16   90.000
+## -Tom Brunansky      369  384    321     315      10      6  940.000
+## -Tony Fernandez     196  137     89     294     445     13  350.000
+## -Tim Flannery       207  162    198     209     246      3  326.667
+## -Tom Foley           83   82     86      81     147      4  250.000
+## -Tommy Herr         421  349    359     352     414      9  925.000
+## -Terry Kennedy        2    3      1     692      70      8  920.000
+## -Tom Paciorek       488  491    244     178      45      4  235.000
+## -Tony Pena          307  340    174     810      99     18 1150.000
+## -Terry Pendleton    149  161     87     133     371     20  160.000
+## -Tony Phillips      226  149    191     160     290     11  425.000
+## -Terry Puhl         579  363    406      65       0      0  900.000
+## -Ted Simmons       1048 1348    819     167      18      6  500.000
+## -Tim Teufel         180  148    158     133     173      9  277.500
+## -Tim Wallach        338  406    239      94     270     16  750.000
+## -Von Hayes          399  366    286    1182      96     13 1300.000
+## -Wally Backman      272  125    194     186     290     17  550.000
+## -Wade Boggs         474  322    417     121     267     19 1600.000
+## -Will Clark          66   41     34     942      72     11  120.000
+## -Wally Joyner        82  100     57    1222     139     15  165.000
+## -Willie McGee       379  311    138     325       9      3  700.000
+## -Willie Randolph    897  451    875     313     381     20  875.000
+## -Willie Wilson      775  357    249     408       4      3 1000.000
+\end{verbatim}
+
+Note that the \texttt{echo\ =\ FALSE} parameter was added to the code
+chunk to prevent printing of the R code that generated the plot.
+
+\end{document}
